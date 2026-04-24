@@ -2,7 +2,6 @@
 {
     public enum EditorMode
     {
-        Select,
         Circle,
         Rectangle,
         Square,

@@ -19,11 +19,10 @@ namespace oop_4
 
             storage = new FigureStorage();
             factory = new FigureFactory();
-            currentMode = EditorMode.Select;
+            currentMode = EditorMode.Circle;
 
             canvasPanel.Storage = storage;
 
-            selectButton.Click += SelectButton_Click;
             circleButton.Click += CircleButton_Click;
             rectangleButton.Click += RectangleButton_Click;
             squareButton.Click += SquareButton_Click;
@@ -68,16 +67,6 @@ namespace oop_4
 
                 canvasPanel.Invalidate();
                 UpdateStatus("выделение изменено");
-                return;
-            }
-
-            if (currentMode == EditorMode.Select)
-            {
-                if (!ctrlPressed)
-                    storage.ClearSelection();
-
-                canvasPanel.Invalidate();
-                UpdateStatus("выделение снято");
                 return;
             }
 
@@ -238,12 +227,6 @@ namespace oop_4
             UpdateStatus("выделенные фигуры удалены");
         }
 
-        private void SelectButton_Click(object sender, EventArgs e)
-        {
-            currentMode = EditorMode.Select;
-            UpdateStatus("выбран режим выбора");
-        }
-
         private void CircleButton_Click(object sender, EventArgs e)
         {
             currentMode = EditorMode.Circle;
@@ -280,8 +263,35 @@ namespace oop_4
             UpdateStatus("выбран инструмент линия");
         }
 
+        private void UpdateToolButtons()
+        {
+            circleButton.BackColor = Color.White;
+            rectangleButton.BackColor = Color.White;
+            squareButton.BackColor = Color.White;
+            ellipseButton.BackColor = Color.White;
+            triangleButton.BackColor = Color.White;
+            lineButton.BackColor = Color.White;
+
+            Button activeButton = circleButton;
+
+            if (currentMode == EditorMode.Rectangle)
+                activeButton = rectangleButton;
+            else if (currentMode == EditorMode.Square)
+                activeButton = squareButton;
+            else if (currentMode == EditorMode.Ellipse)
+                activeButton = ellipseButton;
+            else if (currentMode == EditorMode.Triangle)
+                activeButton = triangleButton;
+            else if (currentMode == EditorMode.Line)
+                activeButton = lineButton;
+
+            activeButton.BackColor = Color.LightPink;
+        }
+
         private void UpdateStatus(string message)
         {
+            UpdateToolButtons();
+
             string modeName = GetModeName();
 
             statusLabel.Text =
@@ -290,9 +300,6 @@ namespace oop_4
 
         private string GetModeName()
         {
-            if (currentMode == EditorMode.Select)
-                return "выбор";
-
             if (currentMode == EditorMode.Circle)
                 return "круг";
 

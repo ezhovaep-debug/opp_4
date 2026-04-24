@@ -11,11 +11,16 @@ namespace oop_4.Models
 
         public override void Resize(int delta, Rectangle bounds)
         {
-            base.Resize(delta, bounds);
+            int newSize = Width + delta;
 
-            int size = Width < Height ? Width : Height;
-            width = size;
-            height = size;
+            if (newSize < 20)
+                newSize = 20;
+
+            if (X + newSize > bounds.Right || Y + newSize > bounds.Bottom)
+                return;
+
+            width = newSize;
+            height = newSize;
         }
     }
 }

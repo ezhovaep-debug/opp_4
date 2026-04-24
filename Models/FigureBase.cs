@@ -65,10 +65,10 @@ namespace oop_4.Models
                 newHeight = 20;
 
             if (x + newWidth > bounds.Right)
-                newWidth = bounds.Right - x;
+                newWidth = width;
 
             if (y + newHeight > bounds.Bottom)
-                newHeight = bounds.Bottom - y;
+                newHeight = height;
 
             width = newWidth;
             height = newHeight;

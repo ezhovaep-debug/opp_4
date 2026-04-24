@@ -1,5 +1,4 @@
-﻿using System;
-using System.Drawing;
+﻿using System.Drawing;
 
 namespace oop_4.Models
 {
@@ -18,6 +17,20 @@ namespace oop_4.Models
                 g.FillEllipse(brush, x, y, width, height);
                 g.DrawEllipse(pen, x, y, width, height);
             }
+        }
+
+        public override void Resize(int delta, Rectangle bounds)
+        {
+            int newSize = Width + delta;
+
+            if (newSize < 20)
+                newSize = 20;
+
+            if (X + newSize > bounds.Right || Y + newSize > bounds.Bottom)
+                return;
+
+            width = newSize;
+            height = newSize;
         }
 
         public override bool ContainsPoint(Point point)
