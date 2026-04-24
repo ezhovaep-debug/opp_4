@@ -37,6 +37,7 @@ namespace oop_4
             clearButton.Click += ClearButton_Click;
 
             canvasPanel.MouseDown += CanvasPanel_MouseDown;
+            this.KeyDown += Form1_KeyDown;
 
             UpdateStatus("готово к работе");
         }
@@ -92,6 +93,92 @@ namespace oop_4
             canvasPanel.Invalidate();
 
             UpdateStatus("фигура добавлена");
+        }
+
+        private void Form1_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Delete)
+            {
+                DeleteSelectedFigures();
+                return;
+            }
+
+            if (e.KeyCode == Keys.Left)
+            {
+                MoveSelectedFigures(-10, 0);
+                return;
+            }
+
+            if (e.KeyCode == Keys.Right)
+            {
+                MoveSelectedFigures(10, 0);
+                return;
+            }
+
+            if (e.KeyCode == Keys.Up)
+            {
+                MoveSelectedFigures(0, -10);
+                return;
+            }
+
+            if (e.KeyCode == Keys.Down)
+            {
+                MoveSelectedFigures(0, 10);
+                return;
+            }
+
+            if (e.KeyCode == Keys.Add || e.KeyCode == Keys.Oemplus)
+            {
+                ResizeSelectedFigures(10);
+                return;
+            }
+
+            if (e.KeyCode == Keys.Subtract || e.KeyCode == Keys.OemMinus)
+            {
+                ResizeSelectedFigures(-10);
+            }
+        }
+
+        private void MoveSelectedFigures(int dx, int dy)
+        {
+            var selectedFigures = storage.GetSelected();
+
+            if (selectedFigures.Count == 0)
+            {
+                UpdateStatus("нет выделенных фигур для перемещения");
+                return;
+            }
+
+            Rectangle bounds = new Rectangle(0, 0, canvasPanel.Width, canvasPanel.Height);
+
+            foreach (var figure in selectedFigures)
+            {
+                figure.Move(dx, dy, bounds);
+            }
+
+            canvasPanel.Invalidate();
+            UpdateStatus("фигуры перемещены");
+        }
+
+        private void ResizeSelectedFigures(int delta)
+        {
+            var selectedFigures = storage.GetSelected();
+
+            if (selectedFigures.Count == 0)
+            {
+                UpdateStatus("нет выделенных фигур для изменения размера");
+                return;
+            }
+
+            Rectangle bounds = new Rectangle(0, 0, canvasPanel.Width, canvasPanel.Height);
+
+            foreach (var figure in selectedFigures)
+            {
+                figure.Resize(delta, bounds);
+            }
+
+            canvasPanel.Invalidate();
+            UpdateStatus("размер фигур изменён");
         }
 
         private void ColorButton_Click(object sender, EventArgs e)
