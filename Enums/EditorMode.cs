@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace opp_4.Enums
+﻿namespace oop_4.Enums
 {
-    internal class EditorMode
+    public enum EditorMode
     {
+        Select,
+        Circle,
+        Rectangle,
+        Square,
+        Ellipse,
+        Triangle,
+        Line
     }
 }
