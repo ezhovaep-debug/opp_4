@@ -23,7 +23,6 @@
         private System.Windows.Forms.Button clearButton;
 
         private System.Windows.Forms.Label titleLabel;
-        private System.Windows.Forms.Label toolsLabel;
         private System.Windows.Forms.Label propertiesLabel;
         private System.Windows.Forms.Label helpLabel;
         private System.Windows.Forms.Label statusLabel;
@@ -61,7 +60,6 @@
             this.clearButton = new System.Windows.Forms.Button();
 
             this.titleLabel = new System.Windows.Forms.Label();
-            this.toolsLabel = new System.Windows.Forms.Label();
             this.propertiesLabel = new System.Windows.Forms.Label();
             this.helpLabel = new System.Windows.Forms.Label();
             this.statusLabel = new System.Windows.Forms.Label();
@@ -92,18 +90,11 @@
             this.titleLabel.ForeColor = System.Drawing.Color.FromArgb(45, 45, 55);
             this.titleLabel.Location = new System.Drawing.Point(18, 10);
 
-            // toolsLabel
-            this.toolsLabel.Text = "Инструменты:";
-            this.toolsLabel.AutoSize = true;
-            this.toolsLabel.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.toolsLabel.ForeColor = System.Drawing.Color.FromArgb(80, 80, 90);
-            this.toolsLabel.Location = new System.Drawing.Point(22, 52);
-
-            int buttonY = 48;
+            int buttonY = 50;
             int buttonW = 112;
             int buttonH = 32;
             int gap = 10;
-            int startX = 130;
+            int startX = 18;
 
             this.circleButton.Text = "Круг";
             this.circleButton.SetBounds(startX, buttonY, buttonW, buttonH);
@@ -131,7 +122,6 @@
             StyleToolButton(this.lineButton);
 
             this.topPanel.Controls.Add(this.titleLabel);
-            this.topPanel.Controls.Add(this.toolsLabel);
             this.topPanel.Controls.Add(this.circleButton);
             this.topPanel.Controls.Add(this.rectangleButton);
             this.topPanel.Controls.Add(this.squareButton);
@@ -145,7 +135,6 @@
             this.rightPanel.BackColor = System.Drawing.Color.FromArgb(255, 250, 252);
             this.rightPanel.Padding = new System.Windows.Forms.Padding(18);
 
-            // propertiesLabel
             this.propertiesLabel.Text = "Панель действий";
             this.propertiesLabel.AutoSize = true;
             this.propertiesLabel.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
