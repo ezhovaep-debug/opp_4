@@ -1,12 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Drawing;
 
-namespace opp_4.Models
+namespace oop_4.Models
 {
-    internal class SquareFigure
+    public class SquareFigure : RectangleFigure
     {
+        public SquareFigure(int x, int y, int size)
+            : base(x, y, size, size)
+        {
+        }
+
+        public override void Resize(int delta, Rectangle bounds)
+        {
+            base.Resize(delta, bounds);
+
+            int size = Width < Height ? Width : Height;
+            width = size;
+            height = size;
+        }
     }
 }
