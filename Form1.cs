@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 using oop_4.Enums;
 using oop_4.Services;
@@ -30,7 +31,31 @@ namespace oop_4
             triangleButton.Click += TriangleButton_Click;
             lineButton.Click += LineButton_Click;
 
+            canvasPanel.MouseDown += CanvasPanel_MouseDown;
+
             UpdateStatus("готово к работе");
+        }
+
+        private void CanvasPanel_MouseDown(object sender, MouseEventArgs e)
+        {
+            canvasPanel.Focus();
+
+            if (currentMode == EditorMode.Select)
+            {
+                UpdateStatus("в режиме выбора новая фигура не создаётся");
+                return;
+            }
+
+            Rectangle bounds = new Rectangle(0, 0, canvasPanel.Width, canvasPanel.Height);
+
+            var newFigure = factory.CreateFigure(currentMode, e.Location, bounds);
+
+            storage.ClearSelection();
+            storage.Add(newFigure);
+
+            canvasPanel.Invalidate();
+
+            UpdateStatus("фигура добавлена");
         }
 
         private void SelectButton_Click(object sender, EventArgs e)
