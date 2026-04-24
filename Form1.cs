@@ -40,9 +40,38 @@ namespace oop_4
         {
             canvasPanel.Focus();
 
+            var clickedFigures = storage.FindFiguresAt(e.Location);
+            bool ctrlPressed = (ModifierKeys & Keys.Control) == Keys.Control;
+
+            if (clickedFigures.Count > 0)
+            {
+                if (!ctrlPressed)
+                {
+                    storage.ClearSelection();
+
+                    var topFigure = clickedFigures[clickedFigures.Count - 1];
+                    topFigure.IsSelected = true;
+                }
+                else
+                {
+                    foreach (var figure in clickedFigures)
+                    {
+                        figure.IsSelected = !figure.IsSelected;
+                    }
+                }
+
+                canvasPanel.Invalidate();
+                UpdateStatus("выделение изменено");
+                return;
+            }
+
             if (currentMode == EditorMode.Select)
             {
-                UpdateStatus("в режиме выбора новая фигура не создаётся");
+                if (!ctrlPressed)
+                    storage.ClearSelection();
+
+                canvasPanel.Invalidate();
+                UpdateStatus("выделение снято");
                 return;
             }
 
@@ -50,7 +79,9 @@ namespace oop_4
 
             var newFigure = factory.CreateFigure(currentMode, e.Location, bounds);
 
-            storage.ClearSelection();
+            if (!ctrlPressed)
+                storage.ClearSelection();
+
             storage.Add(newFigure);
 
             canvasPanel.Invalidate();
