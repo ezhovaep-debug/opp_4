@@ -31,6 +31,11 @@ namespace oop_4
             triangleButton.Click += TriangleButton_Click;
             lineButton.Click += LineButton_Click;
 
+            colorButton.Click += ColorButton_Click;
+            deleteButton.Click += DeleteButton_Click;
+            clearSelectionButton.Click += ClearSelectionButton_Click;
+            clearButton.Click += ClearButton_Click;
+
             canvasPanel.MouseDown += CanvasPanel_MouseDown;
 
             UpdateStatus("готово к работе");
@@ -87,6 +92,63 @@ namespace oop_4
             canvasPanel.Invalidate();
 
             UpdateStatus("фигура добавлена");
+        }
+
+        private void ColorButton_Click(object sender, EventArgs e)
+        {
+            var selectedFigures = storage.GetSelected();
+
+            if (selectedFigures.Count == 0)
+            {
+                UpdateStatus("нет выделенных фигур для изменения цвета");
+                return;
+            }
+
+            if (colorDialog.ShowDialog() == DialogResult.OK)
+            {
+                foreach (var figure in selectedFigures)
+                {
+                    figure.SetColor(colorDialog.Color);
+                }
+
+                canvasPanel.Invalidate();
+                UpdateStatus("цвет выделенных фигур изменён");
+            }
+        }
+
+        private void DeleteButton_Click(object sender, EventArgs e)
+        {
+            DeleteSelectedFigures();
+        }
+
+        private void ClearSelectionButton_Click(object sender, EventArgs e)
+        {
+            storage.ClearSelection();
+            canvasPanel.Invalidate();
+
+            UpdateStatus("выделение снято");
+        }
+
+        private void ClearButton_Click(object sender, EventArgs e)
+        {
+            storage.Clear();
+            canvasPanel.Invalidate();
+
+            UpdateStatus("рабочая область очищена");
+        }
+
+        private void DeleteSelectedFigures()
+        {
+            if (storage.SelectedCount() == 0)
+            {
+                UpdateStatus("нет выделенных фигур для удаления");
+                return;
+            }
+
+            storage.RemoveSelected();
+            canvasPanel.Invalidate();
+
+            UpdateStatus("выделенные фигуры удалены");
         }
 
         private void SelectButton_Click(object sender, EventArgs e)
